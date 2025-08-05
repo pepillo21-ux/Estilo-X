@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estilo X - Moda Contemporánea</title>
+    <style>
+        /* Reset y estilos base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ff6b6b;
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 2rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #ff6b6b;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 204, 229, 0.4)), 
+                        url('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d43152b6-a1e4-4cef-902d-ab3aeca6245c.png') center/cover no-repeat;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #ff6b6b;
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #ff5252;
+        }
+
+        /* Sección de categorías */
+        .categories {
+            padding: 4rem 0;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2rem;
+            color: #333;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: #ff6b6b;
+            margin: 0.5rem auto;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .category-card {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .category-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .category-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+            padding: 1.5rem;
+            color: white;
+        }
+
+        .category-overlay h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Productos destacados */
+        .featured-products {
+            padding: 4rem 0;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .product-price {
+            font-weight: 700;
+            color: #ff6b6b;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-description {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 3rem 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: #ff6b6b;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: #ff6b6b;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #ff6b6b;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            color: #999;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 1rem;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero {
+                height: 50vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">ESTILO <span>X</span></div>
+                <nav>
+                    <ul>
+                        <li><a href="#">Inicio</a></li>
+                        <li><a href="#productos">Productos</a></li>
+                        <li><a href="#nosotros">Nosotros</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1 style="outline: #FF99CC dotted 4px; outline-offset: 2px; text-shadow: 1px 1px 3px rgba(255,255,255,0.5);">Descubre tu estilo único</h1>
+            <p>Moda contemporánea diseñada para expresar tu personalidad</p>
+            <a href="#productos" class="btn">Explorar colección</a>
+        </div>
+    </section>
+
+    <section class="categories" id="productos">
+        <div class="container">
+            <h2 class="section-title">Nuestras Categorías</h2>
+            <div class="category-grid">
+                <div class="category-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f52ccfe6-3e75-408c-aed2-c0f0a42c5079.png" alt="Modelo femenina vistiendo un canguro oversize color beige con diseño minimalista">
+                    <div class="category-overlay">
+                        <h3>CANGUROS</h3>
+                        <p>Colección Primavera-Verano</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1070daa5-95bc-40d3-ad50-21ddc9aed1aa.png" alt="Pantalones de mezclilla azul oscuro con cortes modernos y detalles en costuras">
+                    <div class="category-overlay">
+                        <h3>PANTALONES</h3>
+                        <p>Tendencias urbanas</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/09ae733b-d22e-4e84-822c-e7c49c7bb05f.png" alt="Faldas midi plisadas en tonos pastel con cinturón de estilo vintage">
+                    <div class="category-overlay">
+                        <h3>FALDAS</h3>
+                        <p>Elegancia reinventada</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/bdb5c8f6-789b-4fd0-89d3-402caaf6ccb1.png" alt="Tops de manga corta en colores vibrantes con diseños geométricos modernos">
+                    <div class="category-overlay">
+                        <h3>TOPS</h3>
+                        <p>Estilo versátil</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured-products">
+        <div class="container">
+            <h2 class="section-title">Productos Destacados</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0d8d59c4-f9c2-419a-a46a-03e06abec771.png" alt="Canguro oversize color crema con bolsillo canguro y capucha ajustable, modelo masculino">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Canguro Minimalista</h3>
+                        <p class="product-price">$39.990</p>
+                        <p class="product-description">Canguro oversize en algodón orgánico con bolsillo frontal y capucha ajustable. Disponible en tallas S a XL.</p>
+                        <a href="#" class="btn">Añadir al carrito</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/bda36deb-be01-4097-83ed-ee7526100e0b.png" alt="Pantalones cargo negros con múltiples bolsillos y corte ajustado, modelo femenina">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Pantalones Cargo</h3>
+                        <p class="product-price">$34.990</p>
+                        <p class="product-description">Pantalones cargo en tejido resistente con múltiples bolsillos funcionales. Corte moderno y cómodo.</p>
+                        <a href="#" class="btn">Añadir al carrito</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/93c910e4-b0d4-4815-a76b-92692fee1adf.png" alt="Falda midi de mezclilla azul con botones frontales y diseño ajustado, modelo femenina posando">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Falda Denim</h3>
+                        <p class="product-price">$29.990</p>
+                        <p class="product-description">Falda midi de mezclilla con botones frontales y bolsillos. Diseño versátil para día y noche.</p>
+                        <a href="#" class="btn">Añadir al carrito</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c1e0e7dc-2a3b-44b1-b8eb-aa0d77c87e28.png" alt="Top blanco de tirantes finos con diseño cruzado y material sedoso, modelo femenina">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Top Elegante</h3>
+                        <p class="product-price">$24.990</p>
+                        <p class="product-description">Top de tirantes finos en material sedoso con diseño cruzado en la espalda. Ideal para looks sofisticados.</p>
+                        <a href="#" class="btn">Añadir al carrito</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="nosotros">
+        <div class="container">
+            <h2 class="section-title">Sobre Estilo X</h2>
+            <div style="display: flex; gap: 2rem; align-items: center; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 300px;">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/91526f35-1d46-4eb2-a4cd-0755083f09fc.png" alt="Equipo de Estilo X sonriendo en el estudio de diseño con muestras de tela y bocetos visibles" style="width: 100%; border-radius: 8px;">
+                </div>
+                <div style="flex: 1; min-width: 300px;">
+                    <p style="margin-bottom: 1rem;">En <strong>Estilo X</strong>, creemos que la moda es una forma de autoexpresión. Nuestra misión es crear piezas únicas que se adapten a tu estilo de vida, sin comprometer la comodidad ni la calidad.</p>
+                    <p>Trabajamos con materiales sostenibles y procesos éticos para ofrecerte prendas que no solo te hagan lucir bien, sino que también contribuyan a un futuro mejor para nuestro planeta.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>ESTILO X</h3>
+                    <p>Moda contemporánea diseñada para aquellos que buscan expresar su individualidad a través de prendas únicas y de calidad.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Enlaces</h3>
+                    <ul>
+                        <li><a href="#">Inicio</a></li>
+                        <li><a href="#productos">Productos</a></li>
+                        <li><a href="#nosotros">Nosotros</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li>Av. Moda 1234, Santiago</li>
+                        <li>info@estilox.com</li>
+                        <li>+56 9 8765 4321</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Síguenos</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Estilo X. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Font Awesome para iconos -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</body>
+</html>
